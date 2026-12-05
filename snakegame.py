@@ -28,14 +28,18 @@ food.color("yellow")
 food.penup()
 food.goto(0,100)
 
-segment
-# funcs
+segments = []
+
+#funcs
 def go_up():
     head.direction = "up"
+
 def go_down():
     head.direction = "down"
+
 def go_left():
     head.direction = "left"
+
 def go_right():
     head.direction = "right"
 
@@ -67,23 +71,34 @@ wn.onkeypress(go_right, "Right")
 #what makes game to loop
 while True: 
     wn.update()
-    move()
 
-    #add segment
-    new_segment = turtle.Turtle()
-    new_segment.speed(0)
-    new_segment.shape("square")
-    new_segment.color("dark gray")
-    new_segment.penup()
-    segment
-    
-    
-    
-    
     if head.distance(food) < 20: # move food to random
         x =  random.randint(-290, 290)
         y = random.randint(-290, 290)
         food.goto(x,y)
+            
+        #add segment
+        new_segment = turtle.Turtle()
+        new_segment.speed(0)
+        new_segment.shape("square")
+        new_segment.color("dark gray")
+        new_segment.penup()
+        segments.append(new_segment)
+        
+    #reverse order of segments
+    for index in range(len(segments)-1, 0,-1):
+        x = segments[index-1].xcor()
+        y = segments[index-1].ycor()
+        segments[index].goto(x,y)
+
+    #0 segment
+    if len(segments) > 0:
+        x = head.xcor()
+        y = head.ycor()
+        segments[0].goto(x,y)
+
+    move()
+
     time.sleep(d)
 
 wn.mainloop()
