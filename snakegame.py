@@ -5,6 +5,11 @@ import random
 
 d = 0.1 #delay
 
+#score
+score = 0
+high_score = 0 
+
+
 #screen
 wn = turtle.Screen()
 wn.title("Snake Game by Avantika")
@@ -31,18 +36,33 @@ food.goto(0,100)
 
 segments = []
 
+#pen
+pen = turtle.Turtle()
+pen.speed(0)
+pen.shape("square")
+pen.color("white")  #CSS will be done later!!!
+pen.penup()
+pen.hideturtle()
+pen.goto(0, 260)
+pen.write("Score: 0   High Score: 0", align = "center", font =("times new roman", 24, "normal"))
+
+
 #funcs
 def go_up():
-    head.direction = "up"
+    if head.direction != "down": #making sure don't run into own body
+        head.direction = "up"
 
 def go_down():
-    head.direction = "down"
+    if head.direction != "up":
+        head.direction = "down"
 
 def go_left():
-    head.direction = "left"
+    if head.direction != "right":
+        head.direction = "left"
 
 def go_right():
-    head.direction = "right"
+    if head.direction != "left":
+        head.direction = "right"
 
 
 def move(): #movement
@@ -99,6 +119,13 @@ while True:
         new_segment.color("dark gray")
         new_segment.penup()
         segments.append(new_segment)
+
+        #score inc
+        score += 10
+        if score > high_score:
+            high_score = score
+
+        pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
         
     #reverse order of segments
     for index in range(len(segments)-1, 0,-1):
