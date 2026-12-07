@@ -1,3 +1,4 @@
+#libaries
 import turtle
 import time
 import random
@@ -44,7 +45,7 @@ def go_right():
     head.direction = "right"
 
 
-def move():
+def move(): #movement
     if head.direction == "up":
         y = head.ycor()
         head.sety(y + 20)
@@ -72,6 +73,20 @@ wn.onkeypress(go_right, "Right")
 while True: 
     wn.update()
 
+    
+    #collision with border?
+    if head.xcor()>290 or head.xcor() < -290 or head.ycor()>290 or head.ycor()<290:
+        time.sleep(1)
+        head.goto(0,0)
+        head.direction = "stop"
+
+        for segment in segments: #hide segments
+            segment.goto(1000,1000) 
+            
+        #clear
+        segments.clear()
+    
+    #colision with food?
     if head.distance(food) < 20: # move food to random
         x =  random.randint(-290, 290)
         y = random.randint(-290, 290)
@@ -96,9 +111,23 @@ while True:
         x = head.xcor()
         y = head.ycor()
         segments[0].goto(x,y)
-
+    
     move()
+    #head collisions
+    for segment in segments:
+        if segment.distance(head) < 20:
+            time.sleep(1)
+            head.goto(0,0)
+            head.direction = "stop"
+
+            #hide segment
+            for segment in segments:
+                segment.goto(1000, 1000)
+
+            #clear
+            segments.clear()
 
     time.sleep(d)
 
-wn.mainloop()
+wn.mainloop() #don't know why not available, will try fixing later
+ 
