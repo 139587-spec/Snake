@@ -16,6 +16,22 @@ wn.bgcolor("purple")
 wn.setup(width=700, height=700)
 wn.tracer(0)
 
+#border
+border = turtle.Turtle()
+border.speed(0)
+border.color("white")
+border.penup()
+border.pensize(12)
+border.hideturtle()
+border.goto(-340, -340) #CHANGE IF NEEDED
+border.pendown()
+
+for _ in range(4):
+    border.forward(680)
+    border.left(90)
+
+border.penup()
+
 #head of snake
 head = turtle.Turtle()
 head.speed(0)
@@ -92,7 +108,7 @@ while True:
     wn.update()
 
     #collision with border?
-    if head.xcor()>295 or head.xcor() < -295 or head.ycor()>295 or head.ycor()<-295:
+    if head.xcor()>320 or head.xcor() < -320 or head.ycor()>320 or head.ycor()<-320:
         time.sleep(1)
         head.goto(0,0)
         head.direction = "stop"
