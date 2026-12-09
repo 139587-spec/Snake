@@ -105,6 +105,15 @@ while True:
             
         #clear
         segments.clear()
+
+        #score reset
+        score = 0
+
+        #reset delay
+        d = 0.1
+        
+        pen.clear()
+        pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
     
     #colision with food?
     if head.distance(food) < 20: # move food to random
@@ -120,11 +129,15 @@ while True:
         new_segment.penup()
         segments.append(new_segment)
 
+
+        #shorten delay
+        d -= 0.001
         #score inc
         score += 10
         if score > high_score:
             high_score = score
 
+        pen.clear()
         pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
         
     #reverse order of segments
@@ -153,6 +166,14 @@ while True:
 
             #clear
             segments.clear()
+
+            score = 0
+
+            #reset delay
+            d = 0.1
+
+            pen.clear()
+            pen.write("Score: {} High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
 
     time.sleep(d)
 
