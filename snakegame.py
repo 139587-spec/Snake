@@ -16,6 +16,9 @@ wn.bgcolor("purple")
 wn.setup(width=700, height=700)
 wn.tracer(0)
 
+#coin
+wn.register_shape("coin.gif")
+
 #border
 border = turtle.Turtle()
 border.speed(0)
@@ -44,8 +47,7 @@ head.direction = "stop"
 #food
 food = turtle.Turtle()
 food.speed(0)
-food.shape("circle")
-food.color("yellow")
+food.shape("coin.gif")
 food.penup()
 food.goto(0,100)
 
