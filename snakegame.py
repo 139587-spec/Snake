@@ -2,6 +2,7 @@
 import turtle
 import time
 import random
+import winsound
 
 d = 0.1 #delay
 
@@ -130,8 +131,9 @@ while True:
         pen.clear()
         pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
     
-    #colision with food?
+    #colision with coin?
     if head.distance(food) < 20: # move food to random
+        winsound.PlaySound("coinsound.wav", winsound.SND_FILENAME | winsound.SND_ASYNC) 
         x =  random.randint(-290, 290)
         y = random.randint(-290, 290)
         food.goto(x,y)
@@ -148,7 +150,7 @@ while True:
         d -= 0.001
         
         #score inc
-        score += 10
+        score += 1
         
         if score > high_score:
             high_score = score
