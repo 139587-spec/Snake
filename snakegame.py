@@ -21,13 +21,13 @@ border = turtle.Turtle()
 border.speed(0)
 border.color("white")
 border.penup()
-border.pensize(12)
+border.pensize(25)
 border.hideturtle()
-border.goto(-340, -340) #CHANGE IF NEEDED
+border.goto(-340, -334) #CHANGE IF NEEDED
 border.pendown()
 
 for _ in range(4):
-    border.forward(680)
+    border.forward(674)
     border.left(90)
 
 border.penup()
