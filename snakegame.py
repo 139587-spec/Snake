@@ -10,10 +10,12 @@ d = 0.1 #delay
 score = 0
 high_score = 0 
 
+sound_on = True
+
 #screen
 wn = turtle.Screen()
 wn.title("Snake Game by Avantika")
-wn.bgcolor("purple")
+wn.bgcolor("#FFF4BD")
 wn.setup(width=700, height=700)
 wn.tracer(0)
 
@@ -25,22 +27,33 @@ border = turtle.Turtle()
 border.speed(0)
 border.color("white")
 border.penup()
-border.pensize(25)
+border.pensize(30)
 border.hideturtle()
+
 border.goto(-340, -334) #CHANGE IF NEEDED
 border.pendown()
 
 for _ in range(4):
-    border.forward(674)
+    for i in range(27):
+        if i % 2 == 0:
+            border.color("#FCE98A")
+        else:
+            border.color("#3F9038")
+        border.forward(674/27)
     border.left(90)
 
+border.penup()
+
+border.goto(-340, 260)
+border.pendown()
+border.forward(674)
 border.penup()
 
 #head of snake
 head = turtle.Turtle()
 head.speed(0)
 head.shape("square")
-head.color("black")
+head.color("#398932")
 head.penup()
 head.goto(0,0)
 head.direction = "stop"
@@ -61,7 +74,7 @@ pen.shape("square")
 pen.color("white")  #CSS will be done later!!!
 pen.penup()
 pen.hideturtle()
-pen.goto(0, 260)
+pen.goto(0, 281)
 pen.write("Score: 0   High Score: 0", align = "center", font =("times new roman", 24, "normal"))
 
 #funcs
@@ -99,19 +112,24 @@ def move(): #movement
         x = head.xcor()
         head.setx(x + 20)
 
+def toggle_sound():
+    global sound_on
+    sound_on = not sound_on
+
 #connect keyboard to func
 wn.listen()
 wn.onkeypress(go_up, "Up")
 wn.onkeypress(go_down, "Down")
 wn.onkeypress(go_left, "Left")
 wn.onkeypress(go_right, "Right")
+wn.onkeypress(toggle_sound, "m")
 
 #what makes game to loop
 while True: 
     wn.update()
 
     #collision with border?
-    if head.xcor()>320 or head.xcor() < -320 or head.ycor()>320 or head.ycor()<-320:
+    if head.xcor()>300 or head.xcor() < -300 or head.ycor()>300 or head.ycor()<-300:
         time.sleep(1)
         head.goto(0,0)
         head.direction = "stop"
@@ -133,7 +151,8 @@ while True:
     
     #colision with coin?
     if head.distance(food) < 20: # move food to random
-        winsound.PlaySound("coinsound.wav", winsound.SND_FILENAME | winsound.SND_ASYNC) 
+        if sound_on:
+            winsound.PlaySound("coinsound.wav", winsound.SND_FILENAME | winsound.SND_ASYNC) 
         x =  random.randint(-290, 290)
         y = random.randint(-290, 290)
         food.goto(x,y)
@@ -142,7 +161,7 @@ while True:
         new_segment = turtle.Turtle()
         new_segment.speed(0)
         new_segment.shape("square")
-        new_segment.color("dark gray")
+        new_segment.color("#61CC57")
         new_segment.penup()
         segments.append(new_segment)
 
