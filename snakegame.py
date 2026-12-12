@@ -12,6 +12,8 @@ high_score = 0
 
 sound_on = True
 
+paused = False
+
 #screen
 wn = turtle.Screen()
 wn.title("Snake Game by Avantika")
@@ -67,15 +69,21 @@ food.goto(0,100)
 
 segments = []
 
+pause_button = turtle.Turtle()
+pause_button.speed(0)
+pause_button.penup()
+pause_button.hideturtle()
+pause_button.goto(-250, 275)
+
 #pen
 pen = turtle.Turtle()
 pen.speed(0)
 pen.shape("square")
-pen.color("white")  #CSS will be done later!!!
+pen.color("black")
 pen.penup()
 pen.hideturtle()
 pen.goto(0, 281)
-pen.write("Score: 0   High Score: 0", align = "center", font =("times new roman", 24, "normal"))
+pen.write("Score: 0   High Score: 0", align = "center", font =("Courier", 24, "normal"))
 
 #funcs
 def go_up():
@@ -116,6 +124,23 @@ def toggle_sound():
     global sound_on
     sound_on = not sound_on
 
+def toggle_pause(x, y):
+    global paused
+    if -285 <= x <= -215 and 250 <= y <= 300:
+        paused = not paused
+        draw_pause_button()
+
+def draw_pause_button():
+    pause_button.clear()
+    pause_button.goto(-250, 275)
+
+    if paused:
+        pause_button.write("▶", align="center", font=("Arial",24,"bold"))
+    else:
+        pause_button.write("Ⅱ", align="center", font=("Arial", 24, "bold"))
+
+
+
 #connect keyboard to func
 wn.listen()
 wn.onkeypress(go_up, "Up")
@@ -124,12 +149,18 @@ wn.onkeypress(go_left, "Left")
 wn.onkeypress(go_right, "Right")
 wn.onkeypress(toggle_sound, "m")
 
+wn.onclick(toggle_pause)
+draw_pause_button()
+
 #what makes game to loop
 while True: 
     wn.update()
 
+    if paused: 
+        time.sleep(0.05)
+        continue
     #collision with border?
-    if head.xcor()>300 or head.xcor() < -300 or head.ycor()>300 or head.ycor()<-300:
+    if head.xcor()>300 or head.xcor() < -300 or head.ycor()>220 or head.ycor()<-300:
         time.sleep(1)
         head.goto(0,0)
         head.direction = "stop"
@@ -147,7 +178,7 @@ while True:
         d = 0.1
         
         pen.clear()
-        pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
+        pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("Courier", 24, "normal"))
     
     #colision with coin?
     if head.distance(food) < 20: # move food to random
@@ -175,7 +206,7 @@ while True:
             high_score = score
 
         pen.clear()
-        pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
+        pen.write("Score: {}   High Score: {}".format(score, high_score), align = "center", font = ("Courier", 24, "normal"))
         
     #reverse order of segments
     for index in range(len(segments)-1, 0, -1):
@@ -211,7 +242,7 @@ while True:
             d = 0.1
 
             pen.clear()
-            pen.write("Score: {} High Score: {}".format(score, high_score), align = "center", font = ("times new roman", 24, "normal"))
+            pen.write("Score: {} High Score: {}".format(score, high_score), align = "center", font = ("Courier", 24, "normal"))
 
     time.sleep(d)
 
