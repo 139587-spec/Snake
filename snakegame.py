@@ -24,6 +24,7 @@ wn.tracer(0)
 #coin
 wn.register_shape("coin.gif")
 
+
 #border
 border = turtle.Turtle()
 border.speed(0)
@@ -120,10 +121,6 @@ def move(): #movement
         x = head.xcor()
         head.setx(x + 20)
 
-def toggle_sound():
-    global sound_on
-    sound_on = not sound_on
-
 def toggle_pause(x, y):
     global paused
     if -285 <= x <= -215 and 250 <= y <= 300:
@@ -139,15 +136,12 @@ def draw_pause_button():
     else:
         pause_button.write("Ⅱ", align="center", font=("Arial", 24, "bold"))
 
-
-
 #connect keyboard to func
 wn.listen()
 wn.onkeypress(go_up, "Up")
 wn.onkeypress(go_down, "Down")
 wn.onkeypress(go_left, "Left")
 wn.onkeypress(go_right, "Right")
-wn.onkeypress(toggle_sound, "m")
 
 wn.onclick(toggle_pause)
 draw_pause_button()
@@ -184,8 +178,8 @@ while True:
     if head.distance(food) < 20: # move food to random
         if sound_on:
             winsound.PlaySound("coinsound.wav", winsound.SND_FILENAME | winsound.SND_ASYNC) 
-        x =  random.randint(-290, 290)
-        y = random.randint(-290, 290)
+        x = random.randint(-290, 290)
+        y = random.randint(-290, 220)
         food.goto(x,y)
             
         #add segment
@@ -246,5 +240,5 @@ while True:
 
     time.sleep(d)
 
-wn.mainloop() #don't know why not available, will try fixing later
+wn.mainloop()
  
