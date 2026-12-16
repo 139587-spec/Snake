@@ -74,7 +74,7 @@ pause_button = turtle.Turtle()
 pause_button.speed(0)
 pause_button.penup()
 pause_button.hideturtle()
-pause_button.goto(-250, 275)
+pause_button.goto(-290, 275)
 
 #pen
 pen = turtle.Turtle()
@@ -123,18 +123,18 @@ def move(): #movement
 
 def toggle_pause(x, y):
     global paused
-    if -285 <= x <= -215 and 250 <= y <= 300:
+    if -325 <= x <= -255 and 255 <= y <= 305:
         paused = not paused
         draw_pause_button()
 
 def draw_pause_button():
     pause_button.clear()
-    pause_button.goto(-250, 275)
+    pause_button.goto(-290, 275)
 
     if paused:
-        pause_button.write("▶", align="center", font=("Arial",24,"bold"))
+        pause_button.write("▶", align="center", font=("Arial",30,"bold"))
     else:
-        pause_button.write("Ⅱ", align="center", font=("Arial", 24, "bold"))
+        pause_button.write("Ⅱ", align="center", font=("Arial", 30, "bold"))
 
 #connect keyboard to func
 wn.listen()
