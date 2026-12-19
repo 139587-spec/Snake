@@ -1,2 +1,0 @@
-Hi! this is a retro-style take on Snake, the classic game that many of us grew up playing. Use the arrow keys for controls, and there is a pause button just in case your game gets a little heated! I've also included a high score feature, so you can challenge yourself as long as you please. I hope you enjoy!!
--Avantika Satheesh
